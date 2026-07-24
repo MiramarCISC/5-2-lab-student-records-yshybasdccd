@@ -3,7 +3,7 @@
 
 using namespace std;
 
-bool isValidStudentId(string id) {
+bool isValidStudentId(const string& id) { //Pass strings by reference to avoid unnecessary copies
     if (id.length() < 3) {
         return false;
     }
@@ -74,7 +74,7 @@ double findHighestScore(const Student students[], int size) {
     return highest;
 }
 
-int findStudentById(const Student students[], int size, string targetId) {
+int findStudentById(const Student students[], int size, const string& targetId) { //update targetId in findStudentById
     if (students == nullptr || size <= 0) {
         return -1;
     }
