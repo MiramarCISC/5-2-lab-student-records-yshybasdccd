@@ -69,6 +69,10 @@ int findStudentById(const Student students[], int size, string targetId) {
         return -1;
     }
 
+    if (!isValidStudentId(targetId)) {
+        return -1;
+    }
+
     for (int i = 0; i < size; i++) {
         if (students[i].id == targetId) {
             return i;
@@ -79,13 +83,13 @@ int findStudentById(const Student students[], int size, string targetId) {
 }
 
 char determineLetterGrade(double score) {
-    if (score >= 90) {
+    if (score >= A_MINIMUM) {
         return 'A';
-    } else if (score >= 80) {
+    } else if (score >= B_MINIMUM) {
         return 'B';
-    } else if (score >= 70) {
+    } else if (score >= C_MINIMUM) {
         return 'C';
-    } else if (score >= 60) {
+    } else if (score >= D_MINIMUM) {
         return 'D';
     } else {
         return 'F';
