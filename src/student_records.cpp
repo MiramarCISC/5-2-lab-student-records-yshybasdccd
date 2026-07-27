@@ -60,7 +60,7 @@ double calculateAverageScore(const Student students[], int size) {
 
 double findHighestScore(const Student students[], int size) {
     if (students == nullptr || size <= 0) {
-        return 0.0;
+        return 0; //return 0 instead of 0.0 for the other ones
     }
 
     double highest = students[0].score;
@@ -91,7 +91,7 @@ int findStudentById(const Student students[], int size, string targetId) {
 char determineLetterGrade(double score) {
     if (score >= A_MINIMUM) {
         return 'A';
-    } else if (score >= B_MINIMUM) {
+    } else if (score >= B_MINIMUM) {  //You can use "if" instead of "else if" for more efficiency
         return 'B';
     } else if (score >= C_MINIMUM) {
         return 'C';
